@@ -34,11 +34,15 @@ export const usePaymentsStore = defineStore('payments', () => {
   const getDefaultPaymentMethod = computed(() => 
     paymentMethods.value.find(method => method.isDefault)
   );
-  const getRecentTransactions = computed(() => 
-    transactions.value.slice(0, 5).sort((a, b) => 
-      new Date(b.date).getTime() - new Date(a.date).getTime()
-    )
-  );
+  const getRecentTransactions = computed(() => {
+    return [...transactions.value]
+      .sort((a, b) => {
+        const dateA = new Date(a.date).getTime();
+        const dateB = new Date(b.date).getTime();
+        return dateB - dateA;
+      })
+      .slice(0, 5);
+  });
 
   // Actions
   const initializePayments = async () => {
