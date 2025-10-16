@@ -1,8 +1,7 @@
 // src/stores/auth.ts
 import { defineStore } from 'pinia';
 import { ref, computed } from 'vue';
-import { Storage } from '@capacitor/storage';
-import { Biometrics } from '@capacitor/biometrics';
+import { Preferences } from '@capacitor/preferences';
 
 interface User {
   id: string;
@@ -26,15 +25,14 @@ export const useAuthStore = defineStore('auth', () => {
   // Actions
   const initializeAuth = async () => {
     // Check for stored token
-    const { value } = await Storage.get({ key: 'auth_token' });
+    const { value } = await Preferences.get({ key: 'auth_token' });
     if (value) {
       token.value = value;
       await validateToken(value);
     }
 
-    // Check biometrics availability
-    const bioResult = await Biometrics.checkAvailability();
-    biometricsAvailable.value = bioResult.isAvailable;
+    // Biometrics not available in this setup
+    biometricsAvailable.value = false;
   };
 
   const validateToken = async (authToken: string) => {
@@ -56,8 +54,8 @@ export const useAuthStore = defineStore('auth', () => {
       isAuthenticated.value = true;
 
       // Store token securely
-      await Storage.set({ key: 'auth_token', value: response.token });
-      
+      await Preferences.set({ key: 'auth_token', value: response.token });
+
       return response;
     } catch (error) {
       throw error;
@@ -65,28 +63,15 @@ export const useAuthStore = defineStore('auth', () => {
   };
 
   const loginWithBiometrics = async () => {
-    if (!biometricsAvailable.value) {
-      throw new Error('Biometrics not available');
-    }
-
-    const result = await Biometrics.verifyIdentity({
-      reason: 'Authenticate to access XPaywment',
-      title: 'XPaywment Authentication'
-    });
-
-    if (result.verified) {
-      await initializeAuth();
-    } else {
-      throw new Error('Biometric authentication failed');
-    }
+    throw new Error('Biometrics not available in this setup');
   };
 
   const logout = async () => {
     user.value = null;
     token.value = null;
     isAuthenticated.value = false;
-    
-    await Storage.remove({ key: 'auth_token' });
+
+    await Preferences.remove({ key: 'auth_token' });
   };
 
   // Initialize on store creation
