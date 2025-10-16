@@ -1,0 +1,49 @@
+{
+  "name": "xpaywment-mobile",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc && vite build",
+    "preview": "vite preview",
+    "cap:init": "vue-tsc && vite build && npx cap init",
+    "cap:add:ios": "vue-tsc && vite build && npx cap add ios",
+    "cap:add:android": "vue-tsc && vite build && npx cap add android",
+    "cap:ios": "vue-tsc && vite build && npx cap sync ios && npx cap open ios",
+    "cap:android": "vue-tsc && vite build && npx cap sync android && npx cap open android",
+    "cap:sync": "vue-tsc && vite build && npx cap sync"
+  
+},
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/app": "^7.1.0",
+    "@capacitor/camera": "^7.0.2",
+    "@capacitor/core": "^7.4.3",
+    "@capacitor/haptics": "^7.0.2",
+    "@capacitor/ios": "^7.4.3",
+    "@capacitor/keyboard": "^7.0.3",
+    "@capacitor/push-notifications": "^7.0.3",
+    "@capacitor/share": "^7.0.2",
+    "@capacitor/status-bar": "^7.0.3",
+    "@capacitor/toast": "^7.0.2",
+    "@ionic/core": "^8.7.7",
+    "@ionic/vue": "^8.7.7",
+    "@stripe/stripe-js": "^8.1.0",
+    "axios": "^1.12.2",
+    "ionicons": "^8.0.13",
+    "pinia": "^3.0.3",
+    "qrcode": "^1.5.4",
+    "vue": "^3.5.22",
+    "vue-qrcode": "^2.2.2",
+    "vue-router": "^4.6.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.6.0",
+    "@vitejs/plugin-vue": "^6.0.1",
+    "@vue/tsconfig": "^0.8.1",
+    "typescript": "~5.9.3",
+    "vite": "^7.1.7",
+    "vue-tsc": "^3.1.0"
+  }
+}
